@@ -56,3 +56,20 @@ col4.metric(
     "⚡ Prazo Mediano",
     prazo_mediano
 )
+tema = (
+    df['Tema']
+    .value_counts()
+    .head(10)
+)
+
+fig_tema = px.bar(
+    x=tema.values,
+    y=tema.index,
+    orientation='h',
+    title='Top 10 Temas Demandados'
+)
+
+st.plotly_chart(
+    fig_tema,
+    width='stretch'
+)
