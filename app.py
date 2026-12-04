@@ -8,6 +8,43 @@ st.set_page_config(
 
 st.title("📊 Painel SPAR")
 
+# Indicadores
+
+total_demandas = len(df)
+
+total_temas = df['Tema'].nunique()
+
+prazo_medio = round(
+    df['Prazo (dias)'].mean(),
+    1
+)
+
+prazo_mediano = int(
+    df['Prazo (dias)'].median()
+)
+
+col1, col2, col3, col4 = st.columns(4)
+
+col1.metric(
+    "📄 Demandas",
+    total_demandas
+)
+
+col2.metric(
+    "📚 Temas",
+    total_temas
+)
+
+col3.metric(
+    "⏱️ Prazo Médio",
+    prazo_medio
+)
+
+col4.metric(
+    "⚡ Prazo Mediano",
+    prazo_mediano
+)
+
 df = pd.read_excel(
     "Painel_Demandas_SPAR_.xlsx",
     sheet_name="Dados"
