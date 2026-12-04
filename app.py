@@ -29,17 +29,27 @@ ano = st.sidebar.selectbox(
     "Ano",
     sorted(df['Ano'].unique())
 )
-tema_selecionado = st.sidebar.selectbox(
+tema_selecionado = st.sidebar.multiselect(
     "Tema",
-    ["Todos"] + sorted(df['Tema'].unique())
+    sorted(df['Tema'].unique())
 )
 df_filtrado = df[
     df['Ano'] == ano
 ]
+
+if tema_selecionado:
+    df_filtrado = df_filtrado[
+        df_filtrado['Tema'].isin(
+            tema_selecionado
+        )
+    ]
+
 if len(df_filtrado) == 0:
+
     st.warning(
-        "Nenhum registro encontrado para essa combinação de filtros."
+        "Nenhum registro encontrado para os filtros selecionados."
     )
+
     st.stop()
 
 if tema_selecionado != "Todos":
