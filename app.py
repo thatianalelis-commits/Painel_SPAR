@@ -29,9 +29,18 @@ ano = st.sidebar.selectbox(
     "Ano",
     sorted(df['Ano'].unique())
 )
+tema_selecionado = st.sidebar.selectbox(
+    "Tema",
+    ["Todos"] + sorted(df['Tema'].unique())
+)
 df_filtrado = df[
     df['Ano'] == ano
 ]
+
+if tema_selecionado != "Todos":
+    df_filtrado = df_filtrado[
+        df_filtrado['Tema'] == tema_selecionado
+    ]
 total_demandas = len(df_filtrado)
 
 total_temas = df_filtrado['Tema'].nunique()
