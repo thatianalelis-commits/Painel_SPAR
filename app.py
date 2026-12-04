@@ -36,6 +36,11 @@ tema_selecionado = st.sidebar.selectbox(
 df_filtrado = df[
     df['Ano'] == ano
 ]
+if len(df_filtrado) == 0:
+    st.warning(
+        "Nenhum registro encontrado para essa combinação de filtros."
+    )
+    st.stop()
 
 if tema_selecionado != "Todos":
     df_filtrado = df_filtrado[
@@ -45,14 +50,21 @@ total_demandas = len(df_filtrado)
 
 total_temas = df_filtrado['Tema'].nunique()
 
-prazo_medio = round(
-    df_filtrado['Prazo (dias)'].mean(),
-    1
-)
+if len(df_filtrado) > 0:
+    prazo_medio = round(
+        df_filtrado['Prazo (dias)'].mean(),
+        1
+    )
+else:
+    prazo_medio = 0
 
-prazo_mediano = int(
-    df_filtrado['Prazo (dias)'].median()
-)
+if len(df_filtrado) > 0:
+    prazo_mediano = round(
+        df_filtrado['Prazo (dias)'].median(),
+        1
+    )
+else:
+    prazo_mediano = 0
 
 col1, col2, col3, col4 = st.columns(4)
 
