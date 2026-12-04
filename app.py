@@ -1,4 +1,5 @@
 import pandas as pd
+import plotly.express as px
 import streamlit as st
 
 st.set_page_config(
@@ -8,7 +9,21 @@ st.set_page_config(
 
 st.title("📊 Painel SPAR")
 
-# Indicadores
+df = pd.read_excel(
+    "Painel_Demandas_SPAR_.xlsx",
+    sheet_name="Dados"
+)
+
+df['Data Entrada'] = pd.to_datetime(df['Data Entrada'])
+
+df['Data Resposta'] = pd.to_datetime(df['Data Resposta'])
+
+df['Prazo (dias)'] = pd.to_numeric(
+    df['Prazo (dias)'],
+    errors='coerce'
+)
+
+# KPIs
 
 total_demandas = len(df)
 
@@ -22,33 +37,3 @@ prazo_medio = round(
 prazo_mediano = int(
     df['Prazo (dias)'].median()
 )
-
-col1, col2, col3, col4 = st.columns(4)
-
-col1.metric(
-    "📄 Demandas",
-    total_demandas
-)
-
-col2.metric(
-    "📚 Temas",
-    total_temas
-)
-
-col3.metric(
-    "⏱️ Prazo Médio",
-    prazo_medio
-)
-
-col4.metric(
-    "⚡ Prazo Mediano",
-    prazo_mediano
-)
-
-df = pd.read_excel(
-    "Painel_Demandas_SPAR_.xlsx",
-    sheet_name="Dados"
-)
-
-
-
