@@ -14,6 +14,7 @@ df = pd.read_excel(
     sheet_name="Dados"
 )
 
+
 df['Data Entrada'] = pd.to_datetime(df['Data Entrada'])
 
 df['Data Resposta'] = pd.to_datetime(df['Data Resposta'])
@@ -22,18 +23,26 @@ df['Prazo (dias)'] = pd.to_numeric(
     df['Prazo (dias)'],
     errors='coerce'
 )
+df['Ano'] = df['Data Entrada'].dt.year
+st.sidebar.header("Filtros")
+ano = st.sidebar.selectbox(
+    "Ano",
+    sorted(df['Ano'].unique())
+)
+df_filtrado = df[
+    df['Ano'] == ano
+]
+total_demandas = len(df_filtrado)
 
-total_demandas = len(df)
-
-total_temas = df['Tema'].nunique()
+total_temas = df_filtrado['Tema'].nunique()
 
 prazo_medio = round(
-    df['Prazo (dias)'].mean(),
+    df_filtrado['Prazo (dias)'].mean(),
     1
 )
 
 prazo_mediano = int(
-    df['Prazo (dias)'].median()
+    df_filtrado['Prazo (dias)'].median()
 )
 
 col1, col2, col3, col4 = st.columns(4)
@@ -58,7 +67,7 @@ col4.metric(
     prazo_mediano
 )
 tema = (
-    df['Tema']
+    df_filtrado['Tema']
     .value_counts()
     .head(10)
 )
@@ -76,7 +85,7 @@ fig_tema.update_layout(
     }
 )
 produto = (
-    df['Produto Entregue']
+    df_filtrado['Produto Entregue']
     .value_counts()
     .reset_index()
 )
