@@ -52,10 +52,7 @@ if len(df_filtrado) == 0:
 
     st.stop()
 
-if tema_selecionado != "Todos":
-    df_filtrado = df_filtrado[
-        df_filtrado['Tema'] == tema_selecionado
-    ]
+
 total_demandas = len(df_filtrado)
 
 total_temas = df_filtrado['Tema'].nunique()
