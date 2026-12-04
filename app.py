@@ -1,5 +1,4 @@
 import pandas as pd
-import plotly.express as px
 import streamlit as st
 
 st.set_page_config(
@@ -23,8 +22,6 @@ df['Prazo (dias)'] = pd.to_numeric(
     errors='coerce'
 )
 
-# KPIs
-
 total_demandas = len(df)
 
 total_temas = df['Tema'].nunique()
@@ -36,4 +33,26 @@ prazo_medio = round(
 
 prazo_mediano = int(
     df['Prazo (dias)'].median()
+)
+
+col1, col2, col3, col4 = st.columns(4)
+
+col1.metric(
+    "📄 Demandas",
+    total_demandas
+)
+
+col2.metric(
+    "📚 Temas",
+    total_temas
+)
+
+col3.metric(
+    "⏱️ Prazo Médio",
+    prazo_medio
+)
+
+col4.metric(
+    "⚡ Prazo Mediano",
+    prazo_mediano
 )
