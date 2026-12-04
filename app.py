@@ -69,8 +69,38 @@ fig_tema = px.bar(
     orientation='h',
     title='Top 10 Temas Demandados'
 )
-
-st.plotly_chart(
-    fig_tema,
-    width='stretch'
+produto = (
+    df['Produto Entregue']
+    .value_counts()
+    .reset_index()
 )
+
+produto.columns = [
+    'Produto',
+    'Quantidade'
+]
+
+fig_produto = px.pie(
+    produto,
+    values='Quantidade',
+    names='Produto',
+    title='Produtos Entregues'
+)
+
+fig_produto.update_traces(
+    textinfo='label+percent'
+)
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.plotly_chart(
+        fig_tema,
+        width='stretch'
+    )
+
+with col2:
+    st.plotly_chart(
+        fig_produto,
+        width='stretch'
+    )
