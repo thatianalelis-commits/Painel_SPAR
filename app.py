@@ -69,6 +69,12 @@ fig_tema = px.bar(
     orientation='h',
     title='Top 10 Temas Demandados'
 )
+
+fig_tema.update_layout(
+    yaxis={
+        'categoryorder':'total ascending'
+    }
+)
 produto = (
     df['Produto Entregue']
     .value_counts()
@@ -104,3 +110,36 @@ with col2:
         fig_produto,
         width='stretch'
     )
+entrada_mes = (
+    df['Mês/Ano Entrada']
+    .value_counts()
+    .reset_index()
+)
+
+entrada_mes.columns = [
+    'MesAno',
+    'Quantidade'
+]
+
+entrada_mes['MesAno'] = pd.to_datetime(
+    entrada_mes['MesAno'],
+    format='%m/%Y'
+)
+
+entrada_mes = (
+    entrada_mes
+    .sort_values('MesAno')
+)
+
+fig_mes = px.line(
+    entrada_mes,
+    x='MesAno',
+    y='Quantidade',
+    markers=True,
+    title='Demandas Recebidas por Mês'
+)
+
+st.plotly_chart(
+    fig_mes,
+    width='stretch'
+)
