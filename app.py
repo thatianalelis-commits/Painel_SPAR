@@ -93,12 +93,21 @@ tema = (
     .head(10)
 )
 
-fig_tema = px.bar(
-    x=tema.values,
-    y=tema.index,
-    orientation='h',
-    title='Top 10 Temas Demandados'
-)
+if len(tema) > 0:
+
+    fig_tema = px.bar(
+        x=tema.values,
+        y=tema.index,
+        orientation='h',
+        title='Top 10 Temas Demandados'
+    )
+
+else:
+
+    st.info(
+        "Sem dados para exibir o gráfico de temas."
+    )
+
 
 fig_tema.update_layout(
     yaxis={
