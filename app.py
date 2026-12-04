@@ -13,6 +13,5 @@ df = pd.read_excel(
     sheet_name="Dados"
 )
 
-st.write(df.head())
 
-st.write(f"Total de registros: {len(df)}")
+
