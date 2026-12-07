@@ -33,6 +33,10 @@ tema_selecionado = st.sidebar.multiselect(
     "Tema",
     sorted(df['Tema'].unique())
 )
+produto_selecionado = st.sidebar.multiselect(
+    "Produto Entregue",
+    sorted(df['Produto Entregue'].dropna().unique())
+)
 df_filtrado = df[
     df['Ano'] == ano
 ]
@@ -43,7 +47,12 @@ if tema_selecionado:
             tema_selecionado
         )
     ]
-
+if produto_selecionado:
+    df_filtrado = df_filtrado[
+        df_filtrado['Produto Entregue'].isin(
+            produto_selecionado
+        )
+    ]
 if len(df_filtrado) == 0:
 
     st.warning(
