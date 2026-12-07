@@ -254,7 +254,7 @@ fig_prazo = px.bar(
     x=prazo_tema.values,
     y=prazo_tema.index,
     orientation='h',
-    text=round(prazo_tema.values,1),
+    text=[round(x,1) for x in prazo_tema.values],
     title='Prazo Médio por Tema'
 )
 
