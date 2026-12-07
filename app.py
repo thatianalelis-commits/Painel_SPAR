@@ -25,6 +25,9 @@ df['Prazo (dias)'] = pd.to_numeric(
 )
 df['Ano'] = df['Data Entrada'].dt.year
 st.sidebar.header("Filtros")
+texto_busca = st.sidebar.text_input(
+    "Pesquisar Assunto ou Processo"
+)
 ano = st.sidebar.selectbox(
     "Ano",
     sorted(df['Ano'].unique())
@@ -53,6 +56,25 @@ if produto_selecionado:
             produto_selecionado
         )
     ]
+if texto_busca:
+
+    df_filtrado = df_filtrado[
+        df_filtrado['Assunto']
+        .astype(str)
+        .str.contains(
+            texto_busca,
+            case=False,
+            na=False
+        )
+        |
+        df_filtrado['Processo SEI']
+        .astype(str)
+        .str.contains(
+            texto_busca,
+            case=False,
+            na=False
+        )
+    ]    
 if len(df_filtrado) == 0:
 
     st.warning(
