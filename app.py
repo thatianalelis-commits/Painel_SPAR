@@ -179,7 +179,7 @@ with col2:
         width='stretch'
     )
 entrada_mes = (
-    df['Mês/Ano Entrada']
+    df_filtrado['Mês/Ano Entrada']
     .value_counts()
     .reset_index()
 )
@@ -253,7 +253,17 @@ st.plotly_chart(
 )
 st.subheader("📋 Demandas Filtradas")
 
+colunas_tabela = [
+    'Processo SEI',
+    'Data Entrada',
+    'Data Resposta',
+    'Tema',
+    'Assunto',
+    'Produto Entregue',
+    'Prazo (dias)'
+]
+
 st.dataframe(
-    df_filtrado,
+    df_filtrado[colunas_tabela],
     use_container_width=True
 )
