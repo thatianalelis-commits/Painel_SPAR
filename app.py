@@ -28,9 +28,11 @@ st.sidebar.header("Filtros")
 texto_busca = st.sidebar.text_input(
     "Pesquisar Assunto ou Processo"
 )
+anos = ["Todos"] + sorted(df['Ano'].unique())
+
 ano = st.sidebar.selectbox(
     "Ano",
-    sorted(df['Ano'].unique())
+    anos
 )
 tema_selecionado = st.sidebar.multiselect(
     "Tema",
@@ -40,9 +42,12 @@ produto_selecionado = st.sidebar.multiselect(
     "Produto Entregue",
     sorted(df['Produto Entregue'].dropna().unique())
 )
-df_filtrado = df[
-    df['Ano'] == ano
-]
+if ano == "Todos":
+    df_filtrado = df.copy()
+else:
+    df_filtrado = df[
+        df['Ano'] == ano
+    ]
 
 if tema_selecionado:
     df_filtrado = df_filtrado[
