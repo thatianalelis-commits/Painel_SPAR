@@ -157,7 +157,12 @@ fig_tema = px.bar(
     x=tema.values,
     y=tema.index,
     orientation='h',
+    text=tema.values,
     title='Top 10 Temas Demandados'
+)
+
+fig_tema.update_traces(
+    textposition='outside'
 )
 
 fig_tema.update_layout(
@@ -221,12 +226,16 @@ entrada_mes = (
     .sort_values('MesAno')
 )
 
-fig_mes = px.line(
+fig_mes = px.bar(
     entrada_mes,
     x='MesAno',
     y='Quantidade',
-    markers=True,
+    text='Quantidade',
     title='Demandas Recebidas por Mês'
+)
+
+fig_mes.update_traces(
+    textposition='outside'
 )
 
 st.plotly_chart(
@@ -245,7 +254,12 @@ fig_prazo = px.bar(
     x=prazo_tema.values,
     y=prazo_tema.index,
     orientation='h',
+    text=round(prazo_tema.values,1),
     title='Prazo Médio por Tema'
+)
+
+fig_prazo.update_traces(
+    textposition='outside'
 )
 
 st.plotly_chart(
@@ -267,7 +281,12 @@ fig_top10 = px.bar(
     y='Tema',
     color='Tema',
     orientation='h',
+    text='Prazo (dias)',
     title='10 Maiores Prazos'
+)
+
+fig_top10.update_traces(
+    textposition='outside'
 )
 
 st.plotly_chart(
