@@ -189,3 +189,9 @@ st.plotly_chart(
     fig_mes,
     width='stretch'
 )
+st.subheader("📋 Demandas Filtradas")
+
+st.dataframe(
+    df_filtrado,
+    use_container_width=True
+)
