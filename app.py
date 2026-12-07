@@ -278,7 +278,7 @@ top10 = (
 fig_top10 = px.bar(
     top10,
     x='Prazo (dias)',
-    y='Tema',
+    y='Processo SEI',
     color='Tema',
     orientation='h',
     text='Prazo (dias)',
