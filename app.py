@@ -207,6 +207,28 @@ st.plotly_chart(
     fig_prazo,
     width='stretch'
 )
+top10 = (
+    df_filtrado
+    .sort_values(
+        'Prazo (dias)',
+        ascending=False
+    )
+    .head(10)
+)
+
+fig_top10 = px.bar(
+    top10,
+    x='Prazo (dias)',
+    y='Tema',
+    color='Tema',
+    orientation='h',
+    title='10 Maiores Prazos'
+)
+
+st.plotly_chart(
+    fig_top10,
+    width='stretch'
+)
 st.subheader("📋 Demandas Filtradas")
 
 st.dataframe(
