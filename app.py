@@ -104,7 +104,7 @@ if len(df_filtrado) > 0:
 else:
     prazo_mediano = 0
 
-col1, col2, col3, col4 = st.columns(4)
+col1, col2, col3, col4, col5, col6 = st.columns(6)
 
 col1.metric(
     "📄 Demandas",
@@ -124,6 +124,27 @@ col3.metric(
 col4.metric(
     "⚡ Prazo Mediano",
     prazo_mediano
+)
+tema_mais_frequente = (
+    df_filtrado['Tema']
+    .value_counts()
+    .index[0]
+)
+
+produto_mais_frequente = (
+    df_filtrado['Produto Entregue']
+    .value_counts()
+    .index[0]
+)
+
+col5.metric(
+    "🏆 Tema Principal",
+    tema_mais_frequente
+)
+
+col6.metric(
+    "📑 Produto Principal",
+    produto_mais_frequente
 )
 tema = (
     df_filtrado['Tema']
