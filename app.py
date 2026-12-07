@@ -7,7 +7,10 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📊 Painel SPAR")
+st.title("📊 Painel de Demandas da SPAR")
+st.caption(
+    "Subsecretaria de Parcerias | Ministério dos Transportes"
+)
 
 df = pd.read_excel(
     "Painel_Demandas_SPAR_.xlsx",
@@ -25,6 +28,9 @@ df['Prazo (dias)'] = pd.to_numeric(
 )
 df['Ano'] = df['Data Entrada'].dt.year
 st.sidebar.header("Filtros")
+st.sidebar.caption(
+    "Os gráficos e indicadores serão atualizados automaticamente."
+)
 st.sidebar.markdown(
     "Utilize os filtros para explorar as demandas da SPAR."
 )
@@ -148,6 +154,10 @@ produto_mais_frequente = (
 st.info(
     f"🏆 Tema mais recorrente: {tema_mais_frequente} | "
     f"📑 Produto mais recorrente: {produto_mais_frequente}"
+)
+st.success(
+    f"Base consolidada com {len(df)} demandas registradas entre "
+    f"{df['Ano'].min()} e {df['Ano'].max()}."
 )
 st.header("📊 Visão Geral")
 tema = (
