@@ -25,6 +25,9 @@ df['Prazo (dias)'] = pd.to_numeric(
 )
 df['Ano'] = df['Data Entrada'].dt.year
 st.sidebar.header("Filtros")
+st.sidebar.markdown(
+    "Utilize os filtros para explorar as demandas da SPAR."
+)
 texto_busca = st.sidebar.text_input(
     "Pesquisar Assunto ou Processo"
 )
@@ -242,6 +245,30 @@ st.plotly_chart(
     fig_mes,
     width='stretch'
 )
+st.caption(
+    f"Período analisado: {df_filtrado['Ano'].min()} a {df_filtrado['Ano'].max()}"
+)
+tema_mes = (
+    df_filtrado
+    .groupby(
+        ['Mês/Ano Entrada','Tema']
+    )
+    .size()
+    .reset_index(name='Quantidade')
+)
+
+fig_temporal_tema = px.bar(
+    tema_mes,
+    x='Mês/Ano Entrada',
+    y='Quantidade',
+    color='Tema',
+    title='Demandas por Tema ao Longo do Tempo'
+)
+
+st.plotly_chart(
+    fig_temporal_tema,
+    width='stretch'
+)
 st.header("⏱️ Desempenho")
 prazo_tema = (
     df_filtrado
@@ -295,6 +322,16 @@ st.plotly_chart(
 )
 st.header("📋 Consulta de Demandas")
 
+csv = df_filtrado.to_csv(
+    index=False
+).encode('utf-8')
+
+st.download_button(
+    label="📥 Baixar dados filtrados",
+    data=csv,
+    file_name="demandas_filtradas.csv",
+    mime="text/csv"
+)
 st.subheader("Demandas Filtradas")
 
 colunas_tabela = [
