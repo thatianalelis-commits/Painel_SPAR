@@ -189,6 +189,24 @@ st.plotly_chart(
     fig_mes,
     width='stretch'
 )
+prazo_tema = (
+    df_filtrado
+    .groupby('Tema')['Prazo (dias)']
+    .mean()
+    .sort_values(ascending=False)
+)
+
+fig_prazo = px.bar(
+    x=prazo_tema.values,
+    y=prazo_tema.index,
+    orientation='h',
+    title='Prazo Médio por Tema'
+)
+
+st.plotly_chart(
+    fig_prazo,
+    width='stretch'
+)
 st.subheader("📋 Demandas Filtradas")
 
 st.dataframe(
