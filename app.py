@@ -146,6 +146,7 @@ st.info(
     f"🏆 Tema mais recorrente: {tema_mais_frequente} | "
     f"📑 Produto mais recorrente: {produto_mais_frequente}"
 )
+st.header("📊 Visão Geral")
 tema = (
     df_filtrado['Tema']
     .value_counts()
@@ -232,6 +233,7 @@ st.plotly_chart(
     fig_mes,
     width='stretch'
 )
+st.header("⏱️ Desempenho")
 prazo_tema = (
     df_filtrado
     .groupby('Tema')['Prazo (dias)']
@@ -272,7 +274,9 @@ st.plotly_chart(
     fig_top10,
     width='stretch'
 )
-st.subheader("📋 Demandas Filtradas")
+st.header("📋 Consulta de Demandas")
+
+st.subheader("Demandas Filtradas")
 
 colunas_tabela = [
     'Processo SEI',
