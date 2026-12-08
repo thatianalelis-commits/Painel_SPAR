@@ -121,7 +121,7 @@ else:
 col1, col2, col3, col4 = st.columns(4)
 
 col1.metric(
-    "📄 Demandas",
+    "Demandas Concluídas",
     total_demandas
 )
 
@@ -131,13 +131,36 @@ col2.metric(
 )
 
 col3.metric(
-    "⏱️ Prazo Médio",
-    f"{prazo_medio} dias"
+    "Prazo Médio",
+    f"{prazo_medio} d"
+)
+
+col3.caption(
+    f"Mediana: {prazo_mediano} d"
+)
+mes_maior_volume = (
+    df_filtrado['Mês/Ano Entrada']
+    .value_counts()
+    .index[0]
+)
+
+volume_mes = (
+    df_filtrado['Mês/Ano Entrada']
+    .value_counts()
+    .iloc[0]
 )
 
 col4.metric(
     "⚡ Prazo Mediano",
     f"{prazo_mediano} dias"
+)
+col5.metric(
+    "Mês de Maior Volume",
+    mes_maior_volume
+)
+
+col5.caption(
+    f"{volume_mes} demandas"
 )
 tema_mais_frequente = (
     df_filtrado['Tema']
