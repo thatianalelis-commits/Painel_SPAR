@@ -27,6 +27,9 @@ df['Prazo (dias)'] = pd.to_numeric(
     errors='coerce'
 )
 df['Ano'] = df['Data Entrada'].dt.year
+df = df[
+    df['Ano'] >= 2024
+]
 st.sidebar.header("Filtros")
 st.sidebar.caption(
     "Os gráficos e indicadores serão atualizados automaticamente."
@@ -118,7 +121,7 @@ if len(df_filtrado) > 0:
 else:
     prazo_mediano = 0
 
-col1, col2, col3, col4, col5 = st.columns(5)
+col1, col2, col3, col4 = st.columns(4)
 
 col1.metric(
     "Demandas Concluídas",
@@ -150,16 +153,13 @@ volume_mes = (
     .iloc[0]
 )
 
+
 col4.metric(
-    "Prazo Mediano",
-    f"{prazo_mediano} d"
-)
-col5.metric(
     "📅 Mês de Maior Volume",
     mes_maior_volume
 )
 
-col5.caption(
+col4.caption(
     f"{volume_mes} demandas"
 )
 tema_mais_frequente = (
@@ -174,14 +174,18 @@ produto_mais_frequente = (
     .index[0]
 )
 
+if df_filtrado['Ano'].min() == df_filtrado['Ano'].max():
+    periodo_texto = str(df_filtrado['Ano'].min())
+else:
+    periodo_texto = (
+        f"{df_filtrado['Ano'].min()} a "
+        f"{df_filtrado['Ano'].max()}"
+    )
+
 st.info(
-    f"📅 Período: {df_filtrado['Ano'].min()} a {df_filtrado['Ano'].max()} | "
+    f"📅 Período: {periodo_texto} | "
     f"🏆 Tema mais recorrente: {tema_mais_frequente} | "
     f"📑 Produto mais recorrente: {produto_mais_frequente}"
-)
-st.info(
-    f"Base consolidada com {len(df)} demandas registradas entre "
-    f"{df['Ano'].min()} e {df['Ano'].max()}."
 )
 st.header("📊 Visão Geral")
 tema = (
