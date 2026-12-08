@@ -118,7 +118,7 @@ if len(df_filtrado) > 0:
 else:
     prazo_mediano = 0
 
-col1, col2, col3, col4 = st.columns(4)
+col1, col2, col3, col4, col5 = st.columns(5)
 
 col1.metric(
     "Demandas Concluídas",
@@ -126,7 +126,7 @@ col1.metric(
 )
 
 col2.metric(
-    "📚 Temas",
+    "Temas",
     total_temas
 )
 
@@ -151,11 +151,11 @@ volume_mes = (
 )
 
 col4.metric(
-    "⚡ Prazo Mediano",
-    f"{prazo_mediano} dias"
+    "Prazo Mediano",
+    f"{prazo_mediano} d"
 )
 col5.metric(
-    "Mês de Maior Volume",
+    "📅 Mês de Maior Volume",
     mes_maior_volume
 )
 
@@ -179,7 +179,7 @@ st.info(
     f"🏆 Tema mais recorrente: {tema_mais_frequente} | "
     f"📑 Produto mais recorrente: {produto_mais_frequente}"
 )
-st.success(
+st.info(
     f"Base consolidada com {len(df)} demandas registradas entre "
     f"{df['Ano'].min()} e {df['Ano'].max()}."
 )
