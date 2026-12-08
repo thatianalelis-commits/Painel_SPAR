@@ -152,6 +152,7 @@ produto_mais_frequente = (
 )
 
 st.info(
+    f"📅 Período: {df_filtrado['Ano'].min()} a {df_filtrado['Ano'].max()} | "
     f"🏆 Tema mais recorrente: {tema_mais_frequente} | "
     f"📑 Produto mais recorrente: {produto_mais_frequente}"
 )
