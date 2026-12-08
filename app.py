@@ -132,12 +132,12 @@ col2.metric(
 
 col3.metric(
     "⏱️ Prazo Médio",
-    prazo_medio
+    f"{prazo_medio} dias"
 )
 
 col4.metric(
     "⚡ Prazo Mediano",
-    prazo_mediano
+    f"{prazo_mediano} dias"
 )
 tema_mais_frequente = (
     df_filtrado['Tema']
