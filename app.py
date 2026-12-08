@@ -162,6 +162,25 @@ col4.metric(
 col4.caption(
     f"{volume_mes} demandas"
 )
+quantidade_tema_principal = (
+    df_filtrado['Tema']
+    .value_counts()
+    .iloc[0]
+)
+
+quantidade_produto_principal = (
+    df_filtrado['Produto Entregue']
+    .value_counts()
+    .iloc[0]
+)
+
+percentual_produto_principal = round(
+    (
+        quantidade_produto_principal
+        / len(df_filtrado)
+    ) * 100,
+    1
+)
 tema_mais_frequente = (
     df_filtrado['Tema']
     .value_counts()
@@ -182,11 +201,36 @@ else:
         f"{df_filtrado['Ano'].max()}"
     )
 
-st.info(
-    f"📅 Período: {periodo_texto} | "
-    f"🏆 Tema mais recorrente: {tema_mais_frequente} | "
-    f"📑 Produto mais recorrente: {produto_mais_frequente}"
-)
+if df_filtrado['Ano'].min() == df_filtrado['Ano'].max():
+    periodo_texto = str(
+        df_filtrado['Ano'].min()
+    )
+else:
+    periodo_texto = (
+        f"{df_filtrado['Ano'].min()} a "
+        f"{df_filtrado['Ano'].max()}"
+    )
+
+c1, c2, c3 = st.columns(3)
+
+with c1:
+    st.success(
+        f"📅 Período analisado\n\n{periodo_texto}"
+    )
+
+with c2:
+    st.info(
+        f"🏆 Tema mais recorrente\n\n"
+        f"{tema_mais_frequente}\n\n"
+        f"{quantidade_tema_principal} demandas"
+    )
+
+with c3:
+    st.warning(
+        f"📑 Produto mais recorrente\n\n"
+        f"{produto_mais_frequente}\n\n"
+        f"{percentual_produto_principal}% do total"
+    )
 st.header("📊 Visão Geral")
 tema = (
     df_filtrado['Tema']
